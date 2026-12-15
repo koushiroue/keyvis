@@ -7,14 +7,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>assets\keyvis.ico</ApplicationIcon>
+    <AssemblyTitle>keyvis</AssemblyTitle>
+    <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+    <FileVersion>0.1</FileVersion>
+    <AssemblyVersion>0.1</AssemblyVersion>
+    <Version>0.1</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DebugType>none</DebugType>
+    <IsPublishable>False</IsPublishable>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <DebugType>none</DebugType>
+    <IsPublishable>False</IsPublishable>
   </PropertyGroup>
 
   <ItemGroup>
