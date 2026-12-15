@@ -1,0 +1,15 @@
+# Project Rules: Lightweight Windows Rust GUI (eframe / egui)
+
+## Target & Toolchain
+- Platform: Windows (`x86_64-pc-windows-msvc`).
+- GUI Framework: `eframe` + `egui` using the lightweight `glow` OpenGL backend (avoid heavy `wgpu` dependencies unless explicitly requested).
+- Win32 APIs: Use the official `windows` crate (`windows::Win32::*`), never legacy `winapi`.
+
+## Architecture & Performance Constraints
+- Keep `eframe` in reactive mode (default); never call `ctx.request_repaint()` unconditionally inside `update()`. Only wake the UI thread from background hooks when key state changes.
+- Low-level Win32 hooks (`WH_KEYBOARD_LL`) must NEVER allocate heap memory, acquire blocking mutexes, or perform file I/O inside the hook callback—use lock-free `AtomicBool` arrays and `OnceLock`.
+- Keep binary size minimal: avoid pulling in heavy async runtimes (`tokio`) or redundant crates.
+
+## Verification Workflow
+- After editing Rust files, run `cargo check` (or `cargo clippy -- -D warnings`) to verify zero compiler errors before finishing.
+- Use `#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]` in `src/main.rs` so release builds do not open a console window.
