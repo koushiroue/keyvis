@@ -1,4 +1,4 @@
-#![windows_subsystem = "windows"]
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
 mod hook;
@@ -27,4 +27,3 @@ fn main() -> eframe::Result {
         Box::new(move |cc| Ok(Box::new(KeyvisApp::new(cc, args)))),
     )
 }
-

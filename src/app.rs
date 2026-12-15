@@ -2,7 +2,7 @@ use crate::hook::GlobalKeyboardHook;
 use crate::profile::{KeyDefinition, KeyboardProfile};
 use crate::settings::{AppSettings, AppSettingsStore};
 use eframe::egui::{self, Color32, CornerRadius, Margin, Sense, Stroke, Vec2};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::path::PathBuf;
 
 const BG_WINDOW: Color32 = Color32::from_rgb(26, 28, 32);
@@ -35,7 +35,6 @@ pub struct KeyvisApp {
     edit_width_text: String,
     edit_vk_text: String,
 
-    pressed_vks: HashSet<i32>,
     icon_cache: HashMap<String, Option<egui::TextureHandle>>,
     hook: Option<GlobalKeyboardHook>,
     last_window_size: Vec2,
@@ -72,7 +71,6 @@ impl KeyvisApp {
             selected_pos: None,
             edit_width_text: String::new(),
             edit_vk_text: String::new(),
-            pressed_vks: HashSet::new(),
             icon_cache: HashMap::new(),
             hook: Some(GlobalKeyboardHook::start(cc.egui_ctx.clone())),
             last_window_size: Vec2::ZERO,
@@ -90,18 +88,25 @@ impl KeyvisApp {
             .profile
             .rows
             .iter()
+            .filter(|row| !row.is_empty())
             .map(|row| {
                 row.iter()
                     .map(|k| k.pixel_width() + 4.0)
                     .sum::<f32>()
+                    - 4.0
             })
             .fold(0.0_f32, f32::max);
 
-        let min_width = if self.is_edit_mode { 690.0 } else { 260.0 };
+        let min_width = if self.is_edit_mode { 720.0 } else { 260.0 };
         let width = (max_row_px + 20.0).max(min_width);
         let editor_height = if self.is_edit_mode { 76.0 } else { 0.0 };
-        let rows_height = (self.profile.rows.len() as f32) * 50.0;
-        let height = 28.0 + editor_height + rows_height + 24.0;
+        let rows_count = self.profile.rows.len();
+        let rows_height = if rows_count == 0 {
+            0.0
+        } else {
+            (rows_count as f32) * 50.0 - 4.0
+        };
+        let height = 18.0 + 24.0 + 6.0 + editor_height + rows_height + 2.0;
         Vec2::new(width.ceil(), height.ceil())
     }
 
@@ -129,24 +134,13 @@ impl KeyvisApp {
     }
 
     fn poll_hook(&mut self) {
-        let events: Vec<_> = std::iter::from_fn(|| self.hook.as_ref()?.try_recv()).collect();
-
-        for ev in events {
-            if self.is_capturing_vk && ev.is_pressed {
-                if let Some(key) = self.selected_key_mut() {
-                    key.vk_code = ev.vk_code;
-                    self.edit_vk_text = format!("{:02X}", ev.vk_code);
-                    self.is_layout_dirty = true;
-                }
-                self.is_capturing_vk = false;
-                continue;
+        if let Some(vk) = self.hook.as_ref().and_then(|h| h.take_captured_vk()) {
+            if let Some(key) = self.selected_key_mut() {
+                key.vk_code = vk;
+                self.edit_vk_text = format!("{vk:02X}");
+                self.is_layout_dirty = true;
             }
-
-            if ev.is_pressed {
-                self.pressed_vks.insert(ev.vk_code);
-            } else {
-                self.pressed_vks.remove(&ev.vk_code);
-            }
+            self.is_capturing_vk = false;
         }
     }
 
@@ -254,6 +248,7 @@ impl KeyvisApp {
     fn render_top_bar(&mut self, ctx: &egui::Context, ui: &mut egui::Ui) {
         let bar_response = ui
             .horizontal(|ui| {
+                ui.set_height(22.0);
                 ui.menu_button("☰", |ui| {
                     if ui.button("Save Profile...").clicked() {
                         ui.close_menu();
@@ -290,6 +285,9 @@ impl KeyvisApp {
                     .strong();
                 if ui.checkbox(&mut self.is_edit_mode, edit_label).changed() {
                     self.is_capturing_vk = false;
+                    if let Some(hook) = &self.hook {
+                        hook.set_capturing_vk(false);
+                    }
                     self.status_hint = if self.is_edit_mode {
                         "Click any keycap below to edit".to_string()
                     } else {
@@ -380,9 +378,8 @@ impl KeyvisApp {
                         [44.0, 20.0],
                         egui::TextEdit::singleline(&mut self.edit_width_text),
                     );
-                    if (w_resp.lost_focus() || ui.input(|i| i.key_pressed(egui::Key::Enter)))
-                        && w_resp.changed()
-                        || (w_resp.lost_focus() && !self.edit_width_text.is_empty())
+                    if w_resp.lost_focus()
+                        || (w_resp.has_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)))
                     {
                         if let Ok(parsed) = self.edit_width_text.trim().parse::<f64>() {
                             if let Some((r, c)) = self.selected_pos {
@@ -440,6 +437,9 @@ impl KeyvisApp {
                     };
                     if ui.button(capture_text).clicked() && self.selected_pos.is_some() {
                         self.is_capturing_vk = !self.is_capturing_vk;
+                        if let Some(hook) = &self.hook {
+                            hook.set_capturing_vk(self.is_capturing_vk);
+                        }
                     }
 
                     ui.add_space(6.0);
@@ -549,6 +549,7 @@ impl KeyvisApp {
 
     fn render_keyboard(&mut self, ctx: &egui::Context, ui: &mut egui::Ui) {
         let mut clicked_pos: Option<(usize, usize)> = None;
+        let row_count = self.profile.rows.len();
 
         for (r_idx, row) in self.profile.rows.iter().enumerate() {
             ui.horizontal(|ui| {
@@ -573,7 +574,9 @@ impl KeyvisApp {
                     }
 
                     let is_selected = self.is_edit_mode && self.selected_pos == Some((r_idx, c_idx));
-                    let is_pressed = !key.is_spacer && key.vk_code > 0 && self.pressed_vks.contains(&key.vk_code);
+                    let is_pressed = !key.is_spacer
+                        && key.vk_code > 0
+                        && self.hook.as_ref().is_some_and(|h| h.is_pressed(key.vk_code));
 
                     let mut fill = if key.is_spacer {
                         BG_SPACER
@@ -590,12 +593,14 @@ impl KeyvisApp {
 
                     if key.is_spacer && self.is_edit_mode {
                         fill = Color32::from_rgba_unmultiplied(fill.r(), fill.g(), fill.b(), 90);
-                        border_color = Color32::from_rgba_unmultiplied(
-                            border_color.r(),
-                            border_color.g(),
-                            border_color.b(),
-                            110,
-                        );
+                        if !is_selected {
+                            border_color = Color32::from_rgba_unmultiplied(
+                                border_color.r(),
+                                border_color.g(),
+                                border_color.b(),
+                                110,
+                            );
+                        }
                     }
 
                     let stroke_w = if is_selected { 2.0_f32 } else { 1.0_f32 };
@@ -642,7 +647,9 @@ impl KeyvisApp {
                     }
                 }
             });
-            ui.add_space(4.0);
+            if r_idx + 1 < row_count {
+                ui.add_space(4.0);
+            }
         }
 
         if let Some((r, c)) = clicked_pos {
@@ -674,6 +681,7 @@ impl eframe::App for KeyvisApp {
                     .corner_radius(CornerRadius::same(8))
                     .inner_margin(Margin::same(8))
                     .show(ui, |ui| {
+                        ui.spacing_mut().item_spacing.y = 0.0;
                         self.render_top_bar(ctx, ui);
                         ui.add_space(6.0);
                         if self.is_edit_mode {
@@ -695,4 +703,3 @@ fn format_width(w: f64) -> String {
     let s = format!("{w:.2}");
     s.trim_end_matches('0').trim_end_matches('.').to_string()
 }
-
