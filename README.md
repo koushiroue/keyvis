@@ -1,14 +1,7 @@
-# keyvis
+# KEYVIS
 
-Lightweight, portable Windows keyboard visualizer built with Rust and `eframe`/`egui`.
+Keyboard Visualizer
 
-## Features
-- Global low-level keyboard hook (`WH_KEYBOARD_LL`) for real-time key visualization
-- Custom borderless rounded window with minimize, close, and drag-to-move
-- Hamburger menu (`☰`) for saving/loading `.json` profiles, setting/resetting the startup default, and **Always on Top**
-- Inline **Edit Layout** mode for labels, widths (`u`), virtual-key codes (manual hex or **Capture Key**), spacer gaps, keycap icons, and row/key management
-- Portable-first configuration (`settings.json` and `default-profile.json` next to the executable)
+KEYVIS is a keyboard visualizer that displays the keys you press on your keyboard in real-time. It can be used for presentations, tutorials, or just for fun to show off your typing skills.
 
-## Build & Run
-- **CLI**: `cargo run --release`
-- **Visual Studio**: Use **File -> Open -> Folder...** on this directory and build/run with the configured `Cargo.toml` tasks.
+![keyvis 1](assets/keyvis-1.png)
