@@ -24,11 +24,29 @@ namespace keyvis
 
         public static KeyboardProfile CreateDefault() => new()
         {
-            ProfileName = "Default 60% Layout",
+            ProfileName = "Default 75% ANSI Layout",
             Rows = new()
             {
                 new() {
                     new() { VkCode = 0x1B, Label = "Esc", WidthU = 1 },
+                    new() { VkCode = 0x70, Label = "F1", WidthU = 1 },
+                    new() { VkCode = 0x71, Label = "F2", WidthU = 1 },
+                    new() { VkCode = 0x72, Label = "F3", WidthU = 1 },
+                    new() { VkCode = 0x73, Label = "F4", WidthU = 1 },
+                    new() { VkCode = 0x74, Label = "F5", WidthU = 1 },
+                    new() { VkCode = 0x75, Label = "F6", WidthU = 1 },
+                    new() { VkCode = 0x76, Label = "F7", WidthU = 1 },
+                    new() { VkCode = 0x77, Label = "F8", WidthU = 1 },
+                    new() { VkCode = 0x78, Label = "F9", WidthU = 1 },
+                    new() { VkCode = 0x79, Label = "F10", WidthU = 1 },
+                    new() { VkCode = 0x7A, Label = "F11", WidthU = 1 },
+                    new() { VkCode = 0x7B, Label = "F12", WidthU = 1 },
+                    new() { VkCode = 0x2C, Label = "PrtSc", WidthU = 1 },
+                    new() { VkCode = 0x2D, Label = "Ins", WidthU = 1 },
+                    new() { VkCode = 0x2E, Label = "Del", WidthU = 1 },
+                },
+                new() {
+                    new() { VkCode = 0xC0, Label = "`", WidthU = 1 },
                     new() { VkCode = 0x31, Label = "1", WidthU = 1 },
                     new() { VkCode = 0x32, Label = "2", WidthU = 1 },
                     new() { VkCode = 0x33, Label = "3", WidthU = 1 },
@@ -41,7 +59,8 @@ namespace keyvis
                     new() { VkCode = 0x30, Label = "0", WidthU = 1 },
                     new() { VkCode = 0xBD, Label = "-", WidthU = 1 },
                     new() { VkCode = 0xBB, Label = "=", WidthU = 1 },
-                    new() { VkCode = 0x08, Label = "⌫", WidthU = 2.0 },
+                    new() { VkCode = 0x08, Label = "Bksp", WidthU = 2 },
+                    new() { VkCode = 0x24, Label = "Home", WidthU = 1 },
                 },
                 new() {
                     new() { VkCode = 0x09, Label = "Tab", WidthU = 1.5 },
@@ -58,6 +77,7 @@ namespace keyvis
                     new() { VkCode = 0xDB, Label = "[", WidthU = 1 },
                     new() { VkCode = 0xDD, Label = "]", WidthU = 1 },
                     new() { VkCode = 0xDC, Label = "\\", WidthU = 1.5 },
+                    new() { VkCode = 0x23, Label = "End", WidthU = 1 },
                 },
                 new() {
                     new() { VkCode = 0x14, Label = "Caps", WidthU = 1.75 },
@@ -73,6 +93,7 @@ namespace keyvis
                     new() { VkCode = 0xBA, Label = ";", WidthU = 1 },
                     new() { VkCode = 0xDE, Label = "'", WidthU = 1 },
                     new() { VkCode = 0x0D, Label = "Enter", WidthU = 2.25 },
+                    new() { VkCode = 0x21, Label = "PgUp", WidthU = 1 },
                 },
                 new() {
                     new() { VkCode = 0xA0, Label = "LShift", WidthU = 2.25 },
@@ -86,16 +107,21 @@ namespace keyvis
                     new() { VkCode = 0xBC, Label = ",", WidthU = 1 },
                     new() { VkCode = 0xBE, Label = ".", WidthU = 1 },
                     new() { VkCode = 0xBF, Label = "/", WidthU = 1 },
-                    new() { VkCode = 0xA1, Label = "RShift", WidthU = 2.75 },
+                    new() { VkCode = 0xA1, Label = "RShift", WidthU = 1.75 },
+                    new() { VkCode = 0x26, Label = "Up", WidthU = 1 },
+                    new() { VkCode = 0x22, Label = "PgDn", WidthU = 1 },
                 },
                 new() {
-                    new() { VkCode = 0xA2, Label = "LCtrl", WidthU = 1.25 },
-                    new() { VkCode = 0x5B, Label = "Win", WidthU = 1.25 },
-                    new() { VkCode = 0xA4, Label = "LAlt", WidthU = 1.25 },
-                    new() { VkCode = 0x20, Label = "Space", WidthU = 6.25 },
-                    new() { VkCode = 0xA5, Label = "RAlt", WidthU = 1.25 },
-                    new() { VkCode = 0x5D, Label = "Menu", WidthU = 1.25 },
-                    new() { VkCode = 0xA3, Label = "RCtrl", WidthU = 1.25 },
+                    new() { VkCode = 0xA2, Label = "Ctrl", WidthU = 1.25 },
+                    new() { VkCode = 0xFF, Label = "Fn", WidthU = 1 },
+                    new() { VkCode = 0x5B, Label = "Win", WidthU = 1 },
+                    new() { VkCode = 0xA4, Label = "Alt", WidthU = 1.25 },
+                    new() { VkCode = 0x20, Label = "Space", WidthU = 6 },
+                    new() { VkCode = 0xA5, Label = "Alt", WidthU = 1.25 },
+                    new() { VkCode = 0xA3, Label = "Ctrl", WidthU = 1.25 },
+                    new() { VkCode = 0x25, Label = "Left", WidthU = 1 },
+                    new() { VkCode = 0x28, Label = "Down", WidthU = 1 },
+                    new() { VkCode = 0x27, Label = "Right", WidthU = 1 },
                 }
             }
         };
@@ -111,8 +137,11 @@ namespace keyvis
         private string? _iconPath;
         private ImageSource? _iconImage;
 
+        private const double KeyUnitPixels = 48.0;
+        private const double KeyMarginPixels = 4.0;
+
         public KeyDefinition Model { get; }
-        public double PixelWidth => Model.WidthU * 48.0;
+        public double PixelWidth => Model.WidthU * (KeyUnitPixels + KeyMarginPixels) - KeyMarginPixels;
 
         public KeyViewModel(KeyDefinition model)
         {
@@ -174,7 +203,7 @@ namespace keyvis
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        public void OnPropertyChanged([CallerMemberName] string? name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
