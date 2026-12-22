@@ -31,6 +31,8 @@ namespace keyvis
 
         private void ApplyProfile(KeyboardProfile profile)
         {
+            var selectedModel = _selectedKey?.Model;
+            _selectedKey = null;
             _currentProfile = profile;
             _vkLookup.Clear();
 
@@ -41,6 +43,11 @@ namespace keyvis
                 foreach (var keyDef in row)
                 {
                     var vm = new KeyViewModel(keyDef);
+                    if (ReferenceEquals(keyDef, selectedModel))
+                    {
+                        _selectedKey = vm;
+                        vm.IsSelected = EditModeCheck.IsChecked == true;
+                    }
                     vmRow.Add(vm);
 
                     if (!_vkLookup.TryGetValue(keyDef.VkCode, out var list))
@@ -84,7 +91,7 @@ namespace keyvis
             if (EditModeCheck.IsChecked != true || sender is not FrameworkElement { DataContext: KeyViewModel vm })
                 return;
 
-            _selectedKey = vm;
+            SelectKey(vm);
             EditLabelBox.Text = vm.Label;
             EditWidthBox.Text = vm.Model.WidthU.ToString("0.###");
             EditVkBox.Text = vm.Model.VkCode.ToString("X2");
@@ -97,7 +104,7 @@ namespace keyvis
         {
             if (sender is FrameworkElement { DataContext: KeyViewModel vm })
             {
-                _selectedKey = vm;
+                SelectKey(vm);
                 EditLabelBox.Text = vm.Label;
                 EditWidthBox.Text = vm.Model.WidthU.ToString("0.###");
                 EditVkBox.Text = vm.Model.VkCode.ToString("X2");
@@ -181,6 +188,12 @@ namespace keyvis
                 DragMove();
         }
 
+        private void KeyboardLayout_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (EditModeCheck.IsChecked != true && e.ButtonState == MouseButtonState.Pressed)
+                DragMove();
+        }
+
         private void MenuBtn_Click(object sender, RoutedEventArgs e)
         {
             MenuBtn.ContextMenu.PlacementTarget = MenuBtn;
@@ -203,8 +216,19 @@ namespace keyvis
         private void EditMode_Changed(object sender, RoutedEventArgs e)
         {
             bool editing = EditModeCheck.IsChecked == true;
+            if (_selectedKey != null)
+                _selectedKey.IsSelected = editing;
             EditorPanel.Visibility = editing ? Visibility.Visible : Visibility.Collapsed;
             StatusHint.Text = editing ? "Click a key to select it for editing" : "Press any keys to visualize";
+        }
+
+        private void SelectKey(KeyViewModel vm)
+        {
+            if (_selectedKey != null)
+                _selectedKey.IsSelected = false;
+
+            _selectedKey = vm;
+            vm.IsSelected = EditModeCheck.IsChecked == true;
         }
 
         private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

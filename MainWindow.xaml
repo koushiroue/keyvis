@@ -211,7 +211,7 @@
             </Border>
 
             <!-- Keyboard Rows -->
-        <ItemsControl x:Name="RowsControl">
+        <ItemsControl x:Name="RowsControl" MouseLeftButtonDown="KeyboardLayout_MouseLeftButtonDown">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <ItemsControl ItemsSource="{Binding}">
@@ -224,8 +224,8 @@
                             <DataTemplate>
                                 <Border Width="{Binding PixelWidth}" Height="46" Margin="2"
                                         CornerRadius="5" Background="{Binding BackgroundBrush}"
-                                        BorderBrush="#555A64" BorderThickness="1"
-                                        MouseLeftButtonDown="Key_LeftClick" MouseRightButtonUp="Key_RightClick" Cursor="Hand">
+                                        BorderBrush="{Binding BorderBrush}" BorderThickness="1"
+                                        MouseLeftButtonDown="Key_LeftClick" MouseRightButtonUp="Key_RightClick">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <Image Source="{Binding IconImage}" MaxHeight="22" MaxWidth="28"
                                                Stretch="Uniform" Margin="0,0,0,1"/>

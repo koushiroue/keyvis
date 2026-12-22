@@ -130,9 +130,13 @@ namespace keyvis
     public class KeyViewModel : INotifyPropertyChanged
     {
         private static readonly Brush IdleBg = new SolidColorBrush(Color.FromRgb(42, 45, 52));
+        private static readonly Brush SelectedBg = new SolidColorBrush(Color.FromRgb(91, 72, 34));
         private static readonly Brush PressedBg = new SolidColorBrush(Color.FromRgb(0, 168, 255));
+        private static readonly Brush IdleBorder = new SolidColorBrush(Color.FromRgb(85, 90, 100));
+        private static readonly Brush SelectedBorder = new SolidColorBrush(Color.FromRgb(255, 209, 102));
 
         private bool _isPressed;
+        private bool _isSelected;
         private string _label = "";
         private string? _iconPath;
         private ImageSource? _iconImage;
@@ -188,7 +192,26 @@ namespace keyvis
         }
 
         [JsonIgnore]
-        public Brush BackgroundBrush => _isPressed ? PressedBg : IdleBg;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set
+            {
+                if (_isSelected != value)
+                {
+                    _isSelected = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(BackgroundBrush));
+                    OnPropertyChanged(nameof(BorderBrush));
+                }
+            }
+        }
+
+        [JsonIgnore]
+        public Brush BackgroundBrush => _isPressed ? PressedBg : _isSelected ? SelectedBg : IdleBg;
+
+        [JsonIgnore]
+        public Brush BorderBrush => _isSelected ? SelectedBorder : IdleBorder;
 
         private static ImageSource? LoadImage(string? path)
         {
