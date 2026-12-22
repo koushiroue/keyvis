@@ -41,7 +41,7 @@ namespace keyvis
                     new() { VkCode = 0x79, Label = "F10", WidthU = 1 },
                     new() { VkCode = 0x7A, Label = "F11", WidthU = 1 },
                     new() { VkCode = 0x7B, Label = "F12", WidthU = 1 },
-                    new() { VkCode = 0x2C, Label = "PrtSc", WidthU = 1 },
+                    new() { VkCode = 0x2C, Label = "PrtScn", WidthU = 1 },
                     new() { VkCode = 0x2D, Label = "Ins", WidthU = 1 },
                     new() { VkCode = 0x2E, Label = "Del", WidthU = 1 },
                 },
@@ -59,7 +59,7 @@ namespace keyvis
                     new() { VkCode = 0x30, Label = "0", WidthU = 1 },
                     new() { VkCode = 0xBD, Label = "-", WidthU = 1 },
                     new() { VkCode = 0xBB, Label = "=", WidthU = 1 },
-                    new() { VkCode = 0x08, Label = "Bksp", WidthU = 2 },
+                    new() { VkCode = 0x08, Label = "Backspace", WidthU = 2 },
                     new() { VkCode = 0x24, Label = "Home", WidthU = 1 },
                 },
                 new() {
