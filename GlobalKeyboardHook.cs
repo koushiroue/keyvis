@@ -14,6 +14,7 @@ namespace keyvis
         private const int WM_SYSKEYUP = 0x0105;
 
         private readonly LowLevelKeyboardProc _proc;
+        private readonly bool[] _keyDown = new bool[256];
         private IntPtr _hook = IntPtr.Zero;
         private bool _disposed;
 
@@ -37,10 +38,25 @@ namespace keyvis
             if (nCode >= 0)
             {
                 int vkCode = Marshal.ReadInt32(lParam);
-                if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
-                    KeyStateChanged?.Invoke(vkCode, true);
-                else if (wParam == (IntPtr)WM_KEYUP || wParam == (IntPtr)WM_SYSKEYUP)
-                    KeyStateChanged?.Invoke(vkCode, false);
+                if ((uint)vkCode < 256)
+                {
+                    if (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN)
+                    {
+                        if (!_keyDown[vkCode])
+                        {
+                            _keyDown[vkCode] = true;
+                            KeyStateChanged?.Invoke(vkCode, true);
+                        }
+                    }
+                    else if (wParam == (IntPtr)WM_KEYUP || wParam == (IntPtr)WM_SYSKEYUP)
+                    {
+                        if (_keyDown[vkCode])
+                        {
+                            _keyDown[vkCode] = false;
+                            KeyStateChanged?.Invoke(vkCode, false);
+                        }
+                    }
+                }
             }
 
             return CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
