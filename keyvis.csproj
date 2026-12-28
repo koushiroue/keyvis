@@ -9,9 +9,9 @@
     <ApplicationIcon>assets\keyvis.ico</ApplicationIcon>
     <AssemblyTitle>keyvis</AssemblyTitle>
     <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
-    <FileVersion>0.1</FileVersion>
-    <AssemblyVersion>0.1</AssemblyVersion>
-    <Version>0.1</Version>
+    <FileVersion>0.3</FileVersion>
+    <AssemblyVersion>0.3</AssemblyVersion>
+    <Version>0.3</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -52,5 +52,10 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <Target Name="ZipReleaseBuild" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\artifacts" />
+    <ZipDirectory SourceDirectory="$(TargetDir)" DestinationFile="$(MSBuildProjectDirectory)\artifacts\$(AssemblyName)-$(Version).zip" Overwrite="true" />
+  </Target>
 
 </Project>
