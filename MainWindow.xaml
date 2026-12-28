@@ -241,29 +241,23 @@
                             </StackPanel>
                         </TabItem>
                         <TabItem Header="Layer">
-                            <Grid Margin="4,6,4,4">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,1">
-                                    <TextBlock Text="Current layer:" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="#CCCCCC"/>
-                                    <ComboBox x:Name="LayerSelectCombo" Width="130" Margin="0,0,10,0"
-                                              DisplayMemberPath="Name" SelectionChanged="LayerSelectCombo_SelectionChanged"/>
-                                    <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#CCCCCC"/>
-                                    <TextBox x:Name="LayerNameBox" Width="110" Padding="4,2" Margin="0,0,8,0"
-                                             TextChanged="LayerNameBox_TextChanged" LostFocus="LayerNameBox_LostFocus"/>
-                                    <Button Content="+ Add Layer" Padding="8,2" Margin="0,0,4,0" Click="AddLayer_Click"/>
-                                    <Button x:Name="RemoveLayerBtn" Content="Remove Layer" Padding="8,2" Margin="0,0,4,0" Click="RemoveLayer_Click"/>
-                                    <TextBlock Text="Activate with:" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="#CCCCCC"/>
-                                    <CheckBox x:Name="LayerCtrlCheck" Content="Ctrl" Foreground="#CCCCCC" Margin="0,4,4,4" 
-                                              Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
-                                    <CheckBox x:Name="LayerShiftCheck" Content="Shift" Foreground="#CCCCCC" Margin="0,4,4,4" 
-                                              Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
-                                    <CheckBox x:Name="LayerAltCheck" Content="Alt" Foreground="#CCCCCC" Margin="0,4,4,4" 
-                                              Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
-                                </StackPanel>
-                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="4,6,4,6">
+                                <TextBlock Text="Current layer:" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#CCCCCC"/>
+                                <ComboBox x:Name="LayerSelectCombo" Width="130" Margin="0,0,12,0"
+                                          DisplayMemberPath="Name" SelectionChanged="LayerSelectCombo_SelectionChanged"/>
+                                <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#CCCCCC"/>
+                                <TextBox x:Name="LayerNameBox" Width="110" Padding="4,2" Margin="0,0,12,0"
+                                         TextChanged="LayerNameBox_TextChanged" LostFocus="LayerNameBox_LostFocus"/>
+                                <Button Content="+ Add Layer" Padding="8,2" Margin="0,0,4,0" Click="AddLayer_Click"/>
+                                <Button x:Name="RemoveLayerBtn" Content="Remove Layer" Padding="8,2" Margin="0,0,14,0" Click="RemoveLayer_Click"/>
+                                <TextBlock Text="Activate with:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#CCCCCC"/>
+                                <CheckBox x:Name="LayerCtrlCheck" Content="Ctrl" Foreground="#CCCCCC" VerticalAlignment="Center" Margin="0,0,8,0"
+                                          Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
+                                <CheckBox x:Name="LayerShiftCheck" Content="Shift" Foreground="#CCCCCC" VerticalAlignment="Center" Margin="0,0,8,0"
+                                          Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
+                                <CheckBox x:Name="LayerAltCheck" Content="Alt" Foreground="#CCCCCC" VerticalAlignment="Center"
+                                          Checked="LayerModifier_Changed" Unchecked="LayerModifier_Changed"/>
+                            </StackPanel>
                         </TabItem>
                     </TabControl>
                 </DockPanel>
