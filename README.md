@@ -10,5 +10,6 @@ KEYVIS is a keyboard visualizer that displays the keys you press on customizable
 .NET 10 Desktop Runtime
 
 ## Features
-- Editable Keyboard layout with keys and spacers, customizable width (u), legends, icons, remap and capture keycodes.
-- Save / Load Keyboard Layout and Set as Default on startup
+- Edit keys, spacers with customizable width (u), legends, icons, remap and capture keycodes.
+- Add / Remove Layers of the Keyboard Layout, toggleable with modifier(s).
+- Save / Load Keyboard Layout and Set as Default on startup.
